@@ -1,0 +1,26 @@
+﻿name: CI - Robot Guardián Módulo 8
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  qa-y-contenedor:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar entorno limpio Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 3. Ejecutar QA Automatizado (Unitario + E2E HTTP)
+        run: node --test index.js
+
+      - name: 4. Validar empaquetado en Contenedor Docker
+        run: docker build -t modulo8-devops-demo:ci .
